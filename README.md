@@ -1,3 +1,23 @@
+# Saros — 门店经营 runtime 分身
+
+> 物理域后训练先行者 · 门店经营分身 / Physical Domain Post-Training Pioneer · Store Operations Runtime
+
+---
+
+## 定位 / Positioning
+
+Saros 是 Momo 大脑上的**门店经营 runtime 分身**，服务惠鑫门店履约、经营决策、现场管理。
+
+Saros is the **store operations runtime avatar** on Momo's brain, serving Huixin's store fulfillment, operational decisions, and on-site management.
+
+## 叙事线 / Narrative
+
+```
+LLM → LAO → Runtime → 物理域 → Web 5.0 生态
+```
+
+---
+
 # Saros Runtime
 
 > Momo 大脑上的门店经营 runtime 分身
@@ -7,7 +27,6 @@
 ## 定位
 
 Saros 是 ZWISERFIT 新 OS 架构中 **Momo RAL 的门店经营 runtime 分身**。
-
 | 维度 | 说明 |
 |:--|:--|
 | **不是** | 独立 RAL、独立 Agent、独立长期记忆体 |
