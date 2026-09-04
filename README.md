@@ -1,60 +1,120 @@
-# Saros — Store Digital Co-Founder
+# Saros Runtime
 
-> 门店数字合伙人。代替门店老板/店长除面对面人文关怀外的所有专业工作。
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Active Development](https://img.shields.io/badge/Status-Active%20Development-brightgreen)]()
+> Momo 大脑上的门店经营 runtime 分身
 
 ---
 
-## 🎯 定位
+## 定位
 
-**Saros 不是"用了AI的门店工具"——Saros 就是门店合伙人。**
+Saros 是 ZWISERFIT 新 OS 架构中 **Momo RAL 的门店经营 runtime 分身**。
 
-把店长从"需要经验丰富的专业人才"变成"按SOP走的入门岗位"，极大减少人员培训成本和人力成本。
-
----
-
-## 🧠 功能范围
-
-| 模块 | 描述 |
-|:---|:---|
-| 🏷️ Membership | 会员管理 — 档案、分层、生命周期 |
-| 📣 Marketing | 市场营销 — 自动化投放、活动运营 |
-| 💰 Finance | 财务报表 — P&L、现金流、成本分析 |
-| 👥 HR | 招聘及员工培训管理 |
-| 📅 Scheduling | 排班调度 |
-| 📦 Inventory | 库存管理 |
+| 维度 | 说明 |
+|:--|:--|
+| **不是** | 独立 RAL、独立 Agent、独立长期记忆体 |
+| **是** | Momo RAL 在门店经营领域的业务应用人格 |
+| **共享** | Momo 长期记忆 + 核心智能 |
+| **独享** | 任务 scope、权限、工作集、输出界面 |
+| **服务** | 惠鑫门店（履约、经营决策、现场管理） |
 
 ---
 
-## 👤 人机分工边界
-
-- **AI（Saros）**: 所有标准化专业工作 → 24×7 自动化
-- **人类（老板）**: 资金投入 + 简单 SOP 流程执行 → 小白店长级别即可
-
-> 面对面人文关怀由人类完成。Saros 不做人——Saros 让人能做更多的事。
-
----
-
-## 🏗️ 架构
+## 架构关系
 
 ```
-Saros (B2B SaaS)
-  └── Momo Kernel (Store O/S)
-       └── KinTwin (行为数据流)
-            └── Ethan (链上存证)
-                 └── Zeus (协议变现)
+┌─────────────────────────────────────────────────┐
+│                    OS 层                         │
+│  Shuyu（编排） · Stella（合规） · Zeus（战略）     │
+└──────────────────────┬──────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────┐
+│                  LAO 层                          │
+│  路由 · 经验生产 · 认知压缩 · 峰谷定价            │
+└──────────────────────┬──────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────┐
+│                  RAL 层                          │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐         │
+│  │  Saros  │  │  Melody │  │  Momo   │         │
+│  │(门店经营)│  │(会员运营)│  │ (大脑)  │         │
+│  └────┬────┘  └────┬────┘  └────┬────┘         │
+│       └─────────────┴────────────┘              │
+│              共享 memory API                     │
+└──────────────────────┬──────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────┐
+│                  RIS 层                          │
+│  监控 · 告警 · 熔断 · 免疫经验                    │
+└─────────────────────────────────────────────────┘
 ```
 
-Saros 是 [ZWISERFIT AI OS](https://github.com/ZWISERFIT) 的 B2B 服务层，与 [Melody](https://github.com/ZWISERFIT/Melody)（B2C 代谢教练）共享 Momo 内核。
+---
+
+## 目录结构
+
+```
+saros-runtime/
+├── SOUL.md              # Saros 人格定义
+├── README.md            # 本文件
+├── config/
+│   ├── scope.yaml       # 任务 scope（门店经营边界）
+│   ├── permissions.yaml # 权限清单
+│   └── workset.yaml     # 工作集配置
+├── skills/              # 技能模块
+│   ├── store_ops.py     # 门店运营（开关门、设备）
+│   ├── member_service.py# 会员服务（签到、约课）
+│   ├── report_gen.py    # 报告生成（日报/周报）
+│   └── hardware_bridge.py# 硬件桥接（RV1109/HTTP BS）
+├── handlers/            # 请求处理器（对接 KinTwin 小程序）
+│   ├── card_order.py    # 购卡下单
+│   ├── agreement.py     # 协议确认
+│   ├── refund.py        # 退款规则
+│   └── privacy_auth.py  # 隐私授权
+├── tests/               # 测试
+│   ├── test_scope_boundary.py
+│   ├── test_memory_access.py
+│   └── test_handlers.py
+└── docs/
+    └── architecture.md  # 架构说明
+```
 
 ---
 
-## 📄 许可证
+## 与 RAL v0 的关系
 
-MIT © 2026 ZWISERFIT — 全开源。
+Saros **不新建**任何独立存储或独立 RAL。所有数据操作经 RAL v0 memory API：
+
+| RAL v0 接口 | Saros 调用方式 |
+|:--|:--|
+| `retrieve_memory(subject_id, scope, query, budget)` | 检索门店经营 scope 内的记忆卡 |
+| `register_memory(...)` | 注册购卡/协议/授权等记录 |
+| `ratify_memory(...)` | 确权重要记录 |
+| `Locator.locate(requester=...)` | ACL 权限判定 |
 
 ---
 
-*ZWISERFIT AI OS · 大健康行为数据基础设施*
+## 宪法级纪律
+
+1. 不新建独立 RAL
+2. 不独立长期记忆（归 Momo RAL）
+3. 不宣称独立自治
+4. 不绕过件④ ACL
+5. 不直写 `$RAL_HOME/var/`
+6. 数据不放 runtime，请求全走 LAO
+
+---
+
+## 依据
+
+- 166号 · ai-store-management + Saros 架构研究报告
+- 167号 · Saros Runtime 分身骨架呈批件（Phase 1）
+- 创始人 2026-09-03 裁定：Saros 是 Momo 大脑上的 runtime 分身，不是独立 RAL
+
+---
+
+## License
+
+MIT
+
+---
+
+*Saros · 东莞 · 广东 · 中国*

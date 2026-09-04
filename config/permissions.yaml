@@ -1,0 +1,39 @@
+# Saros 权限清单
+# 依据：167号呈批件 · 签章后不可擅改
+# 最后更新：2026-09-04
+
+subject_id: saros-store-ops
+
+# 所有权限判定经 Locator.locate()，此处仅声明意图。
+# 实际放行由件④ ACL 控制。
+
+permissions:
+  # 可读
+  read:
+    - memory_cards:store-operations    # 门店运营记忆卡
+    - memory_cards:member-service      # 会员服务记忆卡
+    - memory_cards:report-generation   # 报告生成记忆卡
+    - store_status                     # 门店实时状态
+    - member_records:active            # 活跃会员记录
+    - device_status                    # 设备状态
+
+  # 可写（注册新记忆卡）
+  write:
+    - memory_cards:store-operations    # 注册门店运营记录
+    - memory_cards:member-service      # 注册会员服务记录
+    - memory_cards:kintwin-backend     # 注册小程序交互记录
+
+  # 可执行
+  execute:
+    - door_control                     # 门店开关门（RV1109）
+    - face_device_query                # 人脸机查询（HTTP BS）
+    - report_generate                  # 生成日报/周报
+    - kintwin_handle                   # 处理小程序请求
+
+  # 明确禁止
+  denied:
+    - memory_cards:member-lifecycle    # Melody 领地
+    - memory_cards:behavior-operations # Melody 领地
+    - memory_cards:marketing           # Melody 领地
+    - founder_approval                 # 不能代签
+    - cross_scope_access             # 不能跨 scope

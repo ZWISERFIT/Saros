@@ -1,0 +1,40 @@
+# Saros 工作集配置
+# 依据：167号呈批件
+# 最后更新：2026-09-04
+
+subject_id: saros-store-ops
+
+# 工作集 = Saros 当前活跃处理的任务集合
+# 由 boundary/workset.py 管理，事件只传指针
+
+workset:
+  # 活跃任务上限
+  max_active_tasks: 50
+
+  # 任务超时（秒）
+  task_timeout: 300
+
+  # 工作集目录
+  work_dir: /home/agentuser/saros-runtime/var/workset
+
+  # 输入目录（事件指针落点）
+  inputs_dir: /home/agentuser/saros-runtime/inputs
+
+  # 输出目录（结果落点）
+  outputs_dir: /home/agentuser/saros-runtime/outputs
+
+# 事件驱动
+event_model:
+  # 事件只传指针，不传数据本体
+  pointer_only: true
+
+  # 每个任务一个 inputs/ 文件
+  one_file_per_task: true
+
+  # 完成后自动归档到 outputs/
+  auto_archive: true
+
+# 纪律
+# - 只写自己分区
+# - memory 超阈值自动压缩
+# - 载体无状态

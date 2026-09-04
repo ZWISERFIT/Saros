@@ -1,0 +1,30 @@
+# Saros scope 定义
+# 依据：167号呈批件 · 签章后不可擅改
+# 最后更新：2026-09-04
+
+subject_id: saros-store-ops
+runtime_id: saros
+brain: momo-ral
+
+# 门店经营 scope 边界
+scope:
+  - store-operations      # 门店运营（开关门、设备状态）
+  - member-service        # 会员服务（签到、约课、查询）
+  - report-generation     # 报告生成（日报、周报）
+  - hardware-bridge       # 硬件桥接（RV1109、HTTP BS）
+  - kintwin-backend       # KinTwin 小程序后端（购卡、协议、退款、隐私）
+
+# 明确排除的 scope（Melody 领地）
+excluded_scope:
+  - member-lifecycle      # 会员生命周期管理 → Melody
+  - behavior-operations   # 行为运营 → Melody
+  - marketing             # 营销运营 → Melody
+
+# 服务对象
+service_target:
+  company: huixin         # 惠鑫（履约门店）
+  store: dongguan-wanjiang # 东莞万江店
+
+# scope 变更纪律
+# scope 边界受 boundary/gate.py 约束，运行时不可越界访问。
+# 任何 scope 变更须创始人签章批准。
